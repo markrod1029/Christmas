@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="title" content="Christmas & New Year Greetings">
+    <meta name="description" content="Send Christmas and New Year wishes to your friends">
+    <title>Merry Christmas & New Year Wishes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <style>
+        /* Modal Styles */
+        #customizeModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 999;
+        }
+
+        #customizeModal .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 450px;
+            max-height: calc(100vh - 100px);
+            margin: 50px auto;
+            position: relative;
+            text-align: center;
+            overflow-y: auto;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        #customizeModal .modal-content h2 {
+            color: #d32f2f;
+            margin-bottom: 20px;
+        }
+
+        #customizeModal .modal-content input[type="file"],
+        #customizeModal .modal-content input[type="text"],
+        #customizeModal .modal-content input[type="email"],
+        #customizeModal .modal-content select {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            width: 95%;
+            font-size: 1rem;
+        }
+
+        #customizeModal .modal-content button {
+            padding: 12px 40px;
+            border: none;
+            background-color: #d32f2f;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            margin-top: 15px;
+            font-size: 1rem;
+        }
+
+        #customizeModal .modal-content button:hover {
+            background-color: #b71c1c;
+        }
+
+        .email-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+        }
+
+        .email-section h3 {
+            color: #0d7e0d;
+            margin-bottom: 15px;
+        }
+
+        #sendEmailBtn {
+            padding: 10px 30px;
+            margin-top: 15px;
+            background-color: #00aa00;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        #sendEmailBtn:hover {
+            background-color: #008800;
+        }
+
+        .success-message {
+            color: #28a745;
+            margin-top: 10px;
+            display: none;
+            font-weight: bold;
+        }
+
+        .error-message {
+            color: #dc3545;
+            margin-top: 10px;
+            display: none;
+            font-weight: bold;
+        }
+
+        .btn-icon {
+            display: flex;
+            gap: 10px;
+        }
+
+        #btn__icon {
+            padding: 10px 15px;
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background-color 0.3s ease;
+        }
+
+        #btn__icon:hover {
+            background-color: #dcdcdc;
+        }
+
+        #modalLetter {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 999;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        #modalLetter.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+
+
+    </style>
+</head>
+
+<body>
+    <div id="wrapper">
+        <!-- Modal -->
+        <div id="customizeModal">
+            <div class="modal-content">
+                <h2>🎄 Spread Christmas Joy 🎆</h2>
+                
+                <input type="text" id="inputName" placeholder="Friend's Name">
+                <input type="file" id="uploadImage" accept="image/*">
+                
+                <select id="occasionSelect">
+                    <option value="christmas">🎄 Merry Christmas</option>
+                    <option value="newyear">🎆 Happy New Year</option>
+                </select>
+                
+                <button id="submitCustomization">✨Greeting</button>
+            </div>
+        </div>
+
+        <!-- Flags -->
+        <div class="flag__birthday">
+            <img src="./images/1.png" alt="" width="350" class="flag__left">
+            <img src="./images/1.png" alt="" width="350" class="flag__right">
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <div class="left">
+                <div class="title">
+                    <h1 class="happy">
+                        <span style="--t: 4s;">M</span><span style="--t: 4.2s;">e</span><span
+                            style="--t: 4.4s;">r</span><span style="--t: 4.6s;">r</span><span
+                            style="--t: 4.8s;">y</span>
+                    </h1>
+                    <h1 class="birthday">
+                        <span style="--t: 5s;">C</span><span style="--t: 5.2s;">h</span><span
+                            style="--t: 5.4s;">r</span><span style="--t: 5.6s;">i</span><span
+                            style="--t: 5.8s;">s</span><span style="--t: 6s;">t</span><span
+                            style="--t: 6.2s;">m</span><span style="--t: 6.4s;">a</span><span
+                            style="--t: 6.6s;">s</span>
+                    </h1>
+                    <div class="hat">
+                        <img src="./images/santa.png" alt="Santa Hat" width="130">
+                    </div>
+                </div>
+                <div class="date__of__birth">
+                    <span id="occasionText">🎄 Merry Christmas 🎄</span>
+                </div>
+                <div class="btn" style="margin-bottom: -20px;">
+                    <button id="btn__letter" class="btn__letter">
+                        Open Greeting &nbsp; <span class="celebrateName"></span>
+                        <i class="fa-regular fa-envelope"></i>
+                    </button>
+                </div>
+
+                 <div class="btn-icon">
+                      <a href="https://markrod1029.github.io/flowers/" style=" text-decoration: none;" target="_blank" class="btn-icon">
+                        <button id="btn__letter"><i class="fa-solid fa-fan"></i></button>
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="right">
+                <div class="box__account">
+                    <div class="image">
+                        <img src="./images/r5.png" alt="">
+                    </div>
+                    <div class="celebrateName name">
+                        <span>Friend's Name</span>
+                    </div>
+                    <div class="balloon_one">
+                        <img width="100px" src="./images/balloon1.png" alt="">
+                    </div>
+                    <div class="balloon_two">
+                        <img width="100px" src="./images/balloon2.png" alt="">
+                    </div>
+                </div>
+                <div class="cricle">
+                    <div class="text__cricle">
+                        <span style="--i: 1;">m</span><span style="--i: 2;">e</span><span style="--i: 3;">r</span><span
+                            style="--i: 4;">r</span><span style="--i: 5;">y</span><span style="--i: 6;">-</span><span
+                            style="--i: 7;">c</span><span style="--i: 8;">h</span><span style="--i: 9;">r</span><span
+                            style="--i: 10;">i</span><span style="--i: 11;">s</span><span style="--i: 12;">t</span><span
+                            style="--i: 13;">m</span><span style="--i: 14;">a</span><span style="--i: 15;">s</span>
+                    </div>
+                    <i class="fa-solid fa-snowflake"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decorations -->
+        <div class="decorate_star star1" style="--t: 15s;">❄️</div>
+        <div class="decorate_star star2" style="--t: 15.2s;">❄️</div>
+        <div class="decorate_star star3" style="--t: 15.4s;">❄️</div>
+        <div class="decorate_star star4" style="--t: 15.6s;">❄️</div>
+        <div class="decorate_star star5" style="--t: 15.8s;">❄️</div>
+
+        <div class="box__letter" id="modalLetter">
+            <div class="letter__border">
+                <div class="letter">
+                    <div class="title__letter"></div>
+                    <div class="content__letter">
+                        <div class="left" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem;">
+                            <div class="image" style="width: 100%; display: flex; justify-content: center;">
+                                <img src="./images/r5.png" alt="Uploaded Image" class="modalImages"
+                                    style="max-width: 90%; height: auto; border-radius: 10px; margin-bottom: 20px;">
+                            </div>
+                            <img id="heart__letter" class="heart__letter"
+                                src="https://media.giphy.com/media/YKUvclrGYmDKXwtphf/giphy.gif" alt="">
+                            <img class="heart heart_1" style="--t: 0.2s" width="20" src="./images/heart.png" alt="">
+                            <img class="heart heart_2" style="--t: 0.4s" width="20" src="./images/heart.png" alt="">
+                            <img class="heart heart_3" style="--t: 0.6s" width="20" src="./images/heart.png" alt="">
+                            <img class="heart heart_4" style="--t: 0.8s" width="20" src="./images/heart.png" alt="">
+                        </div>
+                        <div class="right">
+                            <div class="love__img">
+                                <img src="https://media.giphy.com/media/m85llaN7ZkFIHtURiC/giphy.gif" alt="" width="220">
+                            </div>
+                            <div class="text__letter">
+                                <p></p>
+                            </div>
+                            <img id="mewmew" width="80" src="./images/mewmew.gif" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div class="close">
+                    <i class="fa-solid fa-xmark"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.onload = () => {
+            document.getElementById("customizeModal").style.display = "block";
+        };
+
+        // Global values
+        let name = '';
+        let letterStarted = false;
+        let selectedOccasion = 'christmas';
+
+        const messagesByOccasion = {
+            christmas: "Merry Christmas with warm hugs! 🎄❤️\n\nWishing you a magical holiday filled with warmth, love, joy, and beautiful moments with those you cherish. May your heart be filled with the spirit of Christmas, your home with laughter, and your soul with peace. This special season reminds us of the importance of family, friendship, and kindness. Enjoy every precious moment and spread love wherever you go!",
+            newyear: "Happy New Year with warm hugs! 🎆❤️\n\nAs we step into this new year, I wish you boundless opportunities, incredible growth, and success in all your endeavors. May this year bring you closer to your dreams, fill your days with purpose and meaning, and bless you with health, happiness, and prosperity. Here's to new beginnings, fresh starts, and making beautiful memories together!"
+        };
+
+        const titleLetter = 'Wishing You';
+        let datatxtLetter = messagesByOccasion.christmas;
+
+        let idxLetter = 0, idxTitle = 0;
+
+        const letterP = document.querySelector('.text__letter p');
+        const titleContainer = document.querySelector('.title__letter');
+        const occasionSelect = document.getElementById('occasionSelect');
+        const ocasionText = document.getElementById('occasionText');
+
+        // Handle occasion change
+        occasionSelect.addEventListener('change', () => {
+            selectedOccasion = occasionSelect.value;
+            datatxtLetter = messagesByOccasion[selectedOccasion];
+            
+            const occasionTexts = {
+                christmas: "🎄 Merry Christmas 🎄",
+                newyear: "🎆 Happy New Year 🎆"
+            };
+            ocasionText.textContent = occasionTexts[selectedOccasion];
+        });
+
+        // Submit customization
+        document.getElementById('submitCustomization').addEventListener('click', () => {
+            name = document.getElementById('inputName').value.trim();
+            const file = document.getElementById('uploadImage').files[0];
+
+            if (!name || !file) {
+                alert("Please enter name and select an image!");
+                return;
+            }
+
+            // Set name
+            document.querySelector(".box__account .celebrateName span").textContent = name;
+            document.querySelectorAll(".btn__letter .celebrateName").forEach(el => el.textContent = name);
+
+            // Set image
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.querySelector(".box__account .image img").src = e.target.result;
+                document.querySelector(".left .image img").src = e.target.result;
+                document.getElementById("customizeModal").style.display = "none";
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Letter button click
+        document.querySelectorAll('.btn__letter').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                if (letterStarted) return;
+                if (!name) {
+                    alert("Please create a greeting first!");
+                    return;
+                }
+                letterStarted = true;
+
+                datatxtLetter = messagesByOccasion[selectedOccasion];
+                const updatedLetterArr = datatxtLetter.split('');
+                const titleArr = titleLetter.split('');
+                idxLetter = 0;
+                idxTitle = 0;
+
+                document.querySelector('.box__letter').style.display = 'flex';
+                setTimeout(() => {
+                    document.querySelector('.letter__border').style.display = 'block';
+                }, 300);
+
+                // Animate Title
+                const tInt = setInterval(() => {
+                    if (idxTitle < titleArr.length) {
+                        const span = document.createElement('span');
+                        span.textContent = titleArr[idxTitle++];
+                        titleContainer.appendChild(span);
+                    } else {
+                        clearInterval(tInt);
+                    }
+                }, 100);
+
+                // Animate Letter
+                setTimeout(() => {
+                    const cInt = setInterval(() => {
+                        if (idxLetter < updatedLetterArr.length) {
+                            letterP.textContent += updatedLetterArr[idxLetter++];
+                        } else {
+                            clearInterval(cInt);
+                        }
+                    }, 50);
+                }, 1000);
+            });
+        });
+
+        // Close Letter when clicking outside modal
+        document.querySelector('.box__letter').addEventListener('click', (e) => {
+            if (e.target === document.querySelector('.box__letter')) {
+                document.querySelector('.box__letter').style.display = 'none';
+                document.querySelector('.letter__border').style.display = 'none';
+                titleContainer.innerHTML = '';
+                letterP.textContent = '';
+                idxLetter = idxTitle = 0;
+                letterStarted = false;
+            }
+        });
+    </script>
+
+</body>
+
+</html>
